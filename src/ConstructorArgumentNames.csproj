@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ConstructorArgumentNames</AssemblyName>
+    <RiderHome Condition="'$(RiderHome)' == ''">C:\Program Files\JetBrains\JetBrains Rider 2026.1.1</RiderHome>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(RiderHome)/lib/ReSharperHost/JetBrains*.dll"><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

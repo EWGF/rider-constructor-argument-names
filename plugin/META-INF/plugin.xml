@@ -1,0 +1,9 @@
+<idea-plugin>
+  <id>dev.ewgf.constructor-argument-names</id>
+  <name>Constructor Argument Names</name>
+  <version>0.1.0</version>
+  <vendor>EWGF</vendor>
+  <description>Shows the first unused constructor parameter in C# Basic Completion. Accept with Tab.</description>
+  <idea-version since-build="261.23567" until-build="261.*"/>
+  <depends>com.intellij.modules.rider</depends>
+</idea-plugin>
