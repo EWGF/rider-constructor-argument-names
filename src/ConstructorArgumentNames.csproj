@@ -1,11 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net472</TargetFramework>
     <LangVersion>latest</LangVersion>
     <AssemblyName>ConstructorArgumentNames</AssemblyName>
-    <RiderHome Condition="'$(RiderHome)' == ''">C:\Program Files\JetBrains\JetBrains Rider 2026.1.1</RiderHome>
+    <JetBrainsSdkVersion Condition="'$(JetBrainsSdkVersion)' == ''">241.0.20240408.84256</JetBrainsSdkVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="$(RiderHome)/lib/ReSharperHost/JetBrains*.dll"><Private>false</Private></Reference>
+    <PackageReference Include="JetBrains.Psi.Features.src" Version="$(JetBrainsSdkVersion)" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
   </ItemGroup>
 </Project>

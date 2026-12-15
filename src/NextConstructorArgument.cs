@@ -11,6 +11,7 @@ using JetBrains.ReSharper.Psi.CSharp.Tree;
 using JetBrains.ReSharper.Psi.Tree;
 using JetBrains.TextControl;
 using JetBrains.ReSharper.Feature.Services.CodeCompletion.Infrastructure.LookupItems.Impl;
+using JetBrains.ReSharper.Feature.Services.Lookup;
 
 namespace ConstructorArgumentNames;
 
@@ -22,14 +23,11 @@ public sealed class NextConstructorArgument : ItemsProviderOfSpecificContext<CSh
     protected override bool IsAvailable(CSharpCodeCompletionContext context) =>
         context.BasicContext.CodeCompletionType == CodeCompletionType.BasicCompletion && !context.IsQualified;
 
-    protected override AutoAcceptBehaviour GetAutocompletionBehaviour(CSharpCodeCompletionContext context) =>
-        FindParameter(context) != null ? AutoAcceptBehaviour.DoNotAutoAccept : AutoAcceptBehaviour.NoRecommendation;
-
     protected override void TransformItems(CSharpCodeCompletionContext context, IItemsCollector collector)
     {
         var parameter = FindParameter(context);
         if (parameter == null) return;
-        var item = new TextLookupItem(ArgumentSlot.Label(parameter.ShortName)) { DisableFormatter = true };
+        var item = new ArgumentNameItem(ArgumentSlot.Label(parameter.ShortName));
         item.InitializeRanges(context.CompletionRanges, context.BasicContext);
         collector.Clear();
         collector.Add(item);
@@ -64,5 +62,11 @@ public sealed class NextConstructorArgument : ItemsProviderOfSpecificContext<CSh
             .Select(a => candidate.MatchingParameter(a)?.Element).ToArray();
         if (used.Any(p => p == null)) return null;
         return ArgumentSlot.FirstUnused(candidate.Element.Parameters, used);
+    }
+
+    private sealed class ArgumentNameItem : TextLookupItem
+    {
+        public ArgumentNameItem(string text) : base(text) { DisableFormatter = true; }
+        public override bool AcceptIfOnlyMatched(LookupItemAcceptanceContext context) => false;
     }
 }
