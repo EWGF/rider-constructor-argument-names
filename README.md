@@ -16,7 +16,7 @@ new MyRecord(First: 1, /* Basic Completion → Tab */);
 
 ## Установка
 
-1. [Скачайте ZIP плагина](https://github.com/EWGF/rider-constructor-argument-names/raw/refs/heads/main/dist/ConstructorArgumentNames-0.1.1.zip).
+1. [Скачайте ZIP плагина](https://github.com/EWGF/rider-constructor-argument-names/raw/refs/heads/main/dist/ConstructorArgumentNames-0.1.3.zip).
 2. В Rider откройте **Settings → Plugins → ⚙ → Install Plugin from Disk…**.
 3. Выберите ZIP и перезапустите Rider.
 

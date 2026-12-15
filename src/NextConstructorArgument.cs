@@ -20,6 +20,7 @@ namespace ConstructorArgumentNames;
 public sealed class NextConstructorArgument : ItemsProviderOfSpecificContext<CSharpCodeCompletionContext>
 {
     public override bool IsFinal => true;
+    public override EvaluationMode SupportedEvaluationMode => EvaluationMode.LightAndFull;
     protected override bool IsAvailable(CSharpCodeCompletionContext context) =>
         context.BasicContext.CodeCompletionType == CodeCompletionType.BasicCompletion && !context.IsQualified;
 
@@ -30,27 +31,32 @@ public sealed class NextConstructorArgument : ItemsProviderOfSpecificContext<CSh
         var item = new ArgumentNameItem(ArgumentSlot.Label(parameter.ShortName));
         item.InitializeRanges(context.CompletionRanges, context.BasicContext);
         collector.Clear();
+        if (context.BasicContext.Parameters.PreviousResult?.LookupItems.Any(i => i.LookupItem is ArgumentNameItem) == true)
+            return;
         collector.Add(item);
     }
 
     private static IParameter FindParameter(CSharpCodeCompletionContext context)
     {
         var argument = CSharpArgumentNavigator.GetByValue(ReferenceExpressionNavigator.GetByNameIdentifier(
-            context.TerminatedContext.TreeNode as ICSharpIdentifier));
+            context.UnterminatedContext.TreeNode as ICSharpIdentifier));
         if (argument == null || argument.IsNamedArgument || argument.Mode != null) return null;
         var creation = CSharpArgumentsOwnerNavigator.GetByArgument(argument) as IObjectCreationExpression;
-        if (creation == null || creation.LPar == null || creation.RPar == null) return null;
+        if (creation == null || creation.LPar == null) return null;
         var caret = context.BasicContext.TextControl.Caret.Offset();
         var text = context.BasicContext.TextControl.Document.GetText();
         var bounds = creation.Delimiters.Concat(new[] { creation.LPar, creation.RPar })
-            .Select(t => context.TerminatedContext.ToDocumentRange(t.GetTreeTextRange()))
+            .Where(t => t != null)
+            .Select(t => context.UnterminatedContext.ToDocumentRange(t.GetTreeTextRange()))
             .Where(r => r.IsValid()).ToArray();
         var left = bounds.Where(r => r.TextRange.EndOffset <= caret)
             .OrderByDescending(r => r.TextRange.EndOffset).FirstOrDefault();
         var right = bounds.Where(r => r.TextRange.StartOffset >= caret)
             .OrderBy(r => r.TextRange.StartOffset).FirstOrDefault();
-        if (!left.IsValid() || !right.IsValid()) return null;
-        if (!ArgumentSlot.IsEmpty(text, left.TextRange.EndOffset, caret, right.TextRange.StartOffset)) return null;
+        if (!left.IsValid()) return null;
+        var end = right.IsValid() ? right.TextRange.StartOffset : caret;
+        if (!right.IsValid()) while (end < text.Length && char.IsWhiteSpace(text[end])) end++;
+        if (!ArgumentSlot.IsEmpty(text, left.TextRange.EndOffset, caret, end, creation.RPar == null)) return null;
         var invocation = argument.Invocation;
         if (invocation == null) return null;
         var strategy = new InvocationCandidatesStrategy(ProcessInvocationArgs.UP_TO, ProcessInvocationArgs.UP_TO, false);

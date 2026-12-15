@@ -24,4 +24,5 @@ Check("mixed bindings consumed", ArgumentSlot.FirstUnused(parameters, new[] { se
 Check("exhausted", ArgumentSlot.FirstUnused(parameters, parameters) == null);
 Check("no parameters", ArgumentSlot.FirstUnused(Array.Empty<object>(), Array.Empty<object>()) == null);
 Check("exact label", ArgumentSlot.Label("First") == "First: ");
+if (args.Length != 0) RegistrationChecks.Verify(args[0]);
 Console.WriteLine($"{passed} checks passed. These checks do not start Rider or its semantic engine.");

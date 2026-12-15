@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net9.0-windows</TargetFramework><UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms><LangVersion>latest</LangVersion><IsPackable>false</IsPackable><OutputType>Exe</OutputType><GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType><AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+<ItemGroup><Reference Include="xunit.runner.utility.net452"><HintPath>$(NuGetPackageRoot)xunit.runner.utility/2.4.1/lib/net452/xunit.runner.utility.net452.dll</HintPath></Reference><PackageReference Include="xunit.runner.utility" Version="2.4.1" /><PackageReference Include="System.Diagnostics.TraceSource" Version="4.3.0" />
+<PackageReference Include="JetBrains.Rider.SDK.Tests" Version="2026.2.3" />
+<PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+<PackageReference Include="NUnitLite" Version="3.13.2" />
+<PackageReference Include="NUnit3TestAdapter" Version="4.3.1" />
+<Reference Include="ConstructorArgumentNames"><HintPath>../../src/bin/Release/net472/ConstructorArgumentNames.dll</HintPath></Reference>
+<Compile Include="CompletionTests.cs" /><Compile Include="Program.cs" />
+</ItemGroup>
+</Project>

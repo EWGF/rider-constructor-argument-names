@@ -6,7 +6,7 @@ Push-Location $PSScriptRoot
 try {
     & $DotNet build src/ConstructorArgumentNames.csproj -c Release -v:minimal
     if ($LASTEXITCODE) { throw 'Build failed' }
-    & $DotNet run --project tests/Tests.csproj -c Release
+    & $DotNet run --project tests/Tests.csproj -c Release -- (Join-Path $PSScriptRoot 'src/bin/Release/net472/ConstructorArgumentNames.dll')
     if ($LASTEXITCODE) { throw 'Checks failed' }
     $stage = Join-Path $PSScriptRoot 'artifacts/package/ConstructorArgumentNames'
     New-Item -ItemType Directory -Force "$stage/dotnet", "$stage/META-INF", 'dist' | Out-Null
