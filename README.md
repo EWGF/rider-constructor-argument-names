@@ -2,19 +2,19 @@
 
 A **JetBrains Rider 2024.1+** plugin that completes C# constructor argument names.
 
-Invoke **Basic Completion** in an empty argument and press **Tab** to insert the next available parameter name followed by `: `. Enter the value yourself.
+Invoke **Basic Completion**, select an option, and press **Tab**.
 
-Choose **Fill all arguments** to insert all remaining names on separate lines, with empty values and the caret at the first value.
+**One argument at a time**
 
-```csharp
-public record MyRecord(int First, string Second);
+Insert the next available parameter name, then enter its value yourself.
 
-new MyRecord(/* Basic Completion → Tab */);
-// → new MyRecord(First: );
+![Complete one argument at a time](docs/demos/singleargs.gif)
 
-new MyRecord(First: 1, /* Basic Completion → Tab */);
-// → new MyRecord(First: 1, Second: );
-```
+**All arguments at once**
+
+Choose **Fill all arguments** to insert all remaining names on separate lines, leaving values empty.
+
+![Fill all remaining arguments](docs/demos/allargs.gif)
 
 ## Installation
 
