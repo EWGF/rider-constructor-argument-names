@@ -7,5 +7,6 @@
 <PackageReference Include="NUnit3TestAdapter" Version="4.3.1" />
 <Reference Include="ConstructorArgumentNames"><HintPath>../../src/bin/Release/net472/ConstructorArgumentNames.dll</HintPath></Reference>
 <Compile Include="CompletionTests.cs" /><Compile Include="Program.cs" />
+<EmbeddedResource Remove="test/**/*" />
 </ItemGroup>
 </Project>

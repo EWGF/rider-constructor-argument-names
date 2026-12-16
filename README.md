@@ -1,8 +1,10 @@
 # Constructor Argument Names
 
-Плагин для **JetBrains Rider 2024.1 и новее**, который дополняет имена аргументов конструктора в C#.
+A **JetBrains Rider 2024.1+** plugin that completes C# constructor argument names.
 
-Вызовите **Basic Completion** в пустом аргументе и нажмите **Tab** — плагин вставит имя следующего свободного параметра с двоеточием и пробелом. Значение вводите сами.
+Invoke **Basic Completion** in an empty argument and press **Tab** to insert the next available parameter name followed by `: `. Enter the value yourself.
+
+Choose **Fill all arguments** to insert all remaining names on separate lines, with empty values and the caret at the first value.
 
 ```csharp
 public record MyRecord(int First, string Second);
@@ -14,10 +16,10 @@ new MyRecord(First: 1, /* Basic Completion → Tab */);
 // → new MyRecord(First: 1, Second: );
 ```
 
-## Установка
+## Installation
 
-1. [Скачайте ZIP плагина](https://github.com/EWGF/rider-constructor-argument-names/raw/refs/heads/main/dist/ConstructorArgumentNames-0.1.3.zip).
-2. В Rider откройте **Settings → Plugins → ⚙ → Install Plugin from Disk…**.
-3. Выберите ZIP и перезапустите Rider.
+1. [Download the plugin ZIP](https://github.com/EWGF/rider-constructor-argument-names/raw/refs/heads/main/dist/ConstructorArgumentNames-0.1.5.zip).
+2. In Rider, open **Settings → Plugins → ⚙ → Install Plugin from Disk…**.
+3. Select the ZIP and restart Rider.
 
-Готово. Используйте своё сочетание для **Basic Completion**, затем **Tab**.
+Use your existing shortcut for **Basic Completion**, then **Tab**.

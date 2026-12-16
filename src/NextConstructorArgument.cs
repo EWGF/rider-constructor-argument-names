@@ -12,6 +12,7 @@ using JetBrains.ReSharper.Psi.Tree;
 using JetBrains.TextControl;
 using JetBrains.ReSharper.Feature.Services.CodeCompletion.Infrastructure.LookupItems.Impl;
 using JetBrains.ReSharper.Feature.Services.Lookup;
+using JetBrains.UI.RichText;
 
 namespace ConstructorArgumentNames;
 
@@ -26,17 +27,23 @@ public sealed class NextConstructorArgument : ItemsProviderOfSpecificContext<CSh
 
     protected override void TransformItems(CSharpCodeCompletionContext context, IItemsCollector collector)
     {
-        var parameter = FindParameter(context);
-        if (parameter == null) return;
-        var item = new ArgumentNameItem(ArgumentSlot.Label(parameter.ShortName));
+        var parameters = FindParameters(context);
+        if (parameters == null || parameters.Length == 0) return;
+        var item = new ArgumentNameItem(ArgumentSlot.Label(parameters[0].ShortName));
         item.InitializeRanges(context.CompletionRanges, context.BasicContext);
         collector.Clear();
         if (context.BasicContext.Parameters.PreviousResult?.LookupItems.Any(i => i.LookupItem is ArgumentNameItem) == true)
             return;
         collector.Add(item);
+        var text = context.BasicContext.TextControl.Document.GetText();
+        var caret = context.BasicContext.TextControl.Caret.Offset();
+        var insertion = ArgumentSlot.AllLabels(parameters.Select(p => p.ShortName), text, caret);
+        var all = new AllArgumentsItem(insertion.Text, insertion.FirstValueOffset);
+        all.InitializeRanges(context.CompletionRanges, context.BasicContext);
+        collector.Add(all);
     }
 
-    private static IParameter FindParameter(CSharpCodeCompletionContext context)
+    private static IParameter[] FindParameters(CSharpCodeCompletionContext context)
     {
         var argument = CSharpArgumentNavigator.GetByValue(ReferenceExpressionNavigator.GetByNameIdentifier(
             context.UnterminatedContext.TreeNode as ICSharpIdentifier));
@@ -67,12 +74,23 @@ public sealed class NextConstructorArgument : ItemsProviderOfSpecificContext<CSh
         var used = creation.Arguments.Where(a => a != argument)
             .Select(a => candidate.MatchingParameter(a)?.Element).ToArray();
         if (used.Any(p => p == null)) return null;
-        return ArgumentSlot.FirstUnused(candidate.Element.Parameters, used);
+        return candidate.Element.Parameters.Where(p => !used.Contains(p)).ToArray();
     }
 
-    private sealed class ArgumentNameItem : TextLookupItem
+    private class ArgumentNameItem : TextLookupItem
     {
         public ArgumentNameItem(string text) : base(text) { DisableFormatter = true; }
         public override bool AcceptIfOnlyMatched(LookupItemAcceptanceContext context) => false;
+    }
+
+    private sealed class AllArgumentsItem : ArgumentNameItem
+    {
+        public AllArgumentsItem(string text, int firstValueOffset) : base(text)
+        {
+            InsertCaretOffset = ReplaceCaretOffset = firstValueOffset - text.Length;
+            Placement.OrderString = "\uffff";
+        }
+
+        protected override RichText GetDisplayName() => new RichText("Fill all arguments");
     }
 }
