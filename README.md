@@ -7,7 +7,12 @@ Invoke **Basic Completion**, select an option, and press **Tab**.
 Example record:
 
 ```csharp
-public sealed record UserRecord(string Name, string Surname, int Age, int Weight, string PhoneNumber);
+public sealed record UserRecord(
+  string Name,
+  string Surname,
+  int Age,
+  int Weight,
+  string PhoneNumber);
 ```
 
 **One argument at a time**
