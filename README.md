@@ -4,6 +4,12 @@ A **JetBrains Rider 2024.1+** plugin that completes C# constructor argument name
 
 Invoke **Basic Completion**, select an option, and press **Tab**.
 
+Example record:
+
+```csharp
+public sealed record UserRecord(string Name, string Surname, int Age, int Weight, string PhoneNumber);
+```
+
 **One argument at a time**
 
 Insert the next available parameter name, then enter its value yourself.
